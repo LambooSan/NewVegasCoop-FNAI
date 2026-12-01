@@ -1,5 +1,10 @@
 # New Vegas Co-op
 
+> **Modified version, not the official mod.** Based on [New Vegas Co-op by Zyrcxies](https://github.com/Zyrcxies/NewVegasCoop),
+> under the same [license](LICENSE). Changes: a read-only API for other xNVSE plugins
+> ([include/NVCoopApi.h](include/NVCoopApi.h), exported as `NVCoop_GetApi`): the session role, its players, and which of
+> the host's references a local one stands for. Co-op itself doesn't use it and works the same without any such plugin.
+
 A co-op multiplayer mod for Fallout: New Vegas (Steam) for a host and 2-4 friends doing a playthrough together.
 
 Early release (0.1.4): playable start to finish, with bugs. Players: get it from Nexus Mods; the mod page explains
