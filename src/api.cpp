@@ -73,6 +73,14 @@ namespace
         return g_coop.OurItemOf(hostRef);
     }
 
+    uint32_t __cdecl PlayerRefOf(uint8_t id)
+    {
+        if (id == g_coop.MyPlayerId())
+            return Role() == NVCoopRole_None ? 0 : game::RefId(game::Player());
+        TESObjectREFR* standIn = g_standIns.Character(id);
+        return standIn ? game::RefId(standIn) : 0;
+    }
+
     const NVCoopApi kApi = {
         sizeof(NVCoopApi),
         NVCOOP_API_VERSION,
@@ -82,6 +90,7 @@ namespace
         PlayerName,
         HostRefOf,
         LocalRefOf,
+        PlayerRefOf,
     };
 }
 
